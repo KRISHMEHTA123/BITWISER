@@ -1,0 +1,37 @@
+<UserControl x:Class="PCGuardian.App.Views.PerformanceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PCGuardian.App.Controls">
+    <UserControl.Resources>
+        <Style x:Key="ChartCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource PanelBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource PanelBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="Padding" Value="18" />
+            <Setter Property="Margin" Value="0,0,16,16" />
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+        <DockPanel Grid.Row="0" Margin="0,0,0,20">
+            <StackPanel><TextBlock Text="Performance Monitor" FontSize="32" FontWeight="SemiBold" /><TextBlock Text="Live Windows samples rendered as real-time charts." Foreground="{StaticResource MutedTextBrush}" Margin="0,5,0,0" /></StackPanel>
+            <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right"><TextBlock Text="{Binding MonitoringStatus}" Foreground="{StaticResource MutedTextBrush}" HorizontalAlignment="Right" /></StackPanel>
+        </DockPanel>
+        <UniformGrid Grid.Row="1" Columns="5" Margin="0,0,0,18">
+            <Border Style="{StaticResource ChartCardStyle}"><StackPanel><TextBlock Text="CPU usage" Foreground="{StaticResource MutedTextBrush}" /><TextBlock Text="{Binding CpuUsageText}" FontSize="26" FontWeight="SemiBold" Foreground="#2563EB" Margin="0,5,0,0" /></StackPanel></Border>
+            <Border Style="{StaticResource ChartCardStyle}"><StackPanel><TextBlock Text="Memory usage" Foreground="{StaticResource MutedTextBrush}" /><TextBlock Text="{Binding MemoryUsageText}" FontSize="26" FontWeight="SemiBold" Foreground="#E08B18" Margin="0,5,0,0" /></StackPanel></Border>
+            <Border Style="{StaticResource ChartCardStyle}"><StackPanel><TextBlock Text="Disk activity" Foreground="{StaticResource MutedTextBrush}" /><TextBlock Text="{Binding DiskUsageText}" FontSize="26" FontWeight="SemiBold" Foreground="#18A47C" Margin="0,5,0,0" /></StackPanel></Border>
+            <Border Style="{StaticResource ChartCardStyle}"><StackPanel><TextBlock Text="GPU usage" Foreground="{StaticResource MutedTextBrush}" /><TextBlock Text="{Binding GpuUsageText}" FontSize="26" FontWeight="SemiBold" Foreground="{StaticResource PurpleBrush}" Margin="0,5,0,0" /></StackPanel></Border>
+            <Border Style="{StaticResource ChartCardStyle}" Background="#F0FAF4"><StackPanel><TextBlock Text="Battery" Foreground="{StaticResource MutedTextBrush}" /><TextBlock Text="{Binding BatteryText}" FontSize="24" FontWeight="SemiBold" Foreground="#14784F" Margin="0,5,0,0" /></StackPanel></Border>
+        </UniformGrid>
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <UniformGrid Columns="2">
+                <Border Style="{StaticResource ChartCardStyle}"><StackPanel><TextBlock Text="CPU utilization" FontSize="17" FontWeight="SemiBold" /><controls:PerformanceChart ItemsSource="{Binding PerformanceHistory}" Metric="CPU" LineBrush="#2563EB" Height="170" Margin="0,10,0,0" /></StackPanel></Border>
+                <Border Style="{StaticResource ChartCardStyle}"><StackPanel><TextBlock Text="Memory utilization" FontSize="17" FontWeight="SemiBold" /><controls:PerformanceChart ItemsSource="{Binding PerformanceHistory}" Metric="Memory" LineBrush="#E08B18" Height="170" Margin="0,10,0,0" /></StackPanel></Border>
+                <Border Style="{StaticResource ChartCardStyle}"><StackPanel><TextBlock Text="Disk activity" FontSize="17" FontWeight="SemiBold" /><controls:PerformanceChart ItemsSource="{Binding PerformanceHistory}" Metric="Disk" LineBrush="#18A47C" Height="170" Margin="0,10,0,0" /></StackPanel></Border>
+                <Border Style="{StaticResource ChartCardStyle}"><StackPanel><TextBlock Text="GPU utilization" FontSize="17" FontWeight="SemiBold" /><TextBlock Text="Unavailable when Windows exposes no supported usage sensor." Foreground="{StaticResource MutedTextBrush}" FontSize="11" Margin="0,5,0,0" /><controls:PerformanceChart ItemsSource="{Binding PerformanceHistory}" Metric="GPU" LineBrush="{StaticResource PurpleBrush}" Height="155" Margin="0,10,0,0" /></StackPanel></Border>
+            </UniformGrid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

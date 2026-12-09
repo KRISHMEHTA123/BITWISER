@@ -1,0 +1,16 @@
+# .NET build output
+**/bin/
+**/obj/
+
+# Generated/local packages
+artifacts/
+**/artifacts/
+*.zip
+*.7z
+
+# Local IDE and OS files
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db

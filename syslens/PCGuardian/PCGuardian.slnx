@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PCGuardian.App/PCGuardian.App.csproj" />
+    <Project Path="src/PCGuardian.Core/PCGuardian.Core.csproj" />
+    <Project Path="src/PCGuardian.ElevatedHelper/PCGuardian.ElevatedHelper.csproj" />
+    <Project Path="src/PCGuardian.Infrastructure/PCGuardian.Infrastructure.csproj" />
+    <Project Path="src/PCGuardian.RepairEngine/PCGuardian.RepairEngine.csproj" />
+    <Project Path="src/PCGuardian.Windows/PCGuardian.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PCGuardian.Tests/PCGuardian.Tests.csproj" />
+  </Folder>
+</Solution>

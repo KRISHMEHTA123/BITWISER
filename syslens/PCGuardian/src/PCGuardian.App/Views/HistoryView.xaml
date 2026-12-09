@@ -1,0 +1,177 @@
+<UserControl x:Class="PCGuardian.App.Views.HistoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PCGuardian.App.Controls">
+    <UserControl.Resources>
+        <Style x:Key="HistoryCard" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource PanelBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource PanelBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="13" />
+        </Style>
+        <Style x:Key="HistoryTab" TargetType="TabItem">
+            <Setter Property="Padding" Value="14,9" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="Surface" CornerRadius="7" Background="#EDF2FF" Padding="{TemplateBinding Padding}" Margin="0,0,4,4">
+                            <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Surface" Property="Background" Value="#6240DB" />
+                                <Setter Property="Foreground" Value="White" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Surface" Property="BorderBrush" Value="#253C8A" />
+                                <Setter TargetName="Surface" Property="BorderThickness" Value="1" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <DataTemplate x:Key="ActivityRow">
+            <Border BorderThickness="0,1,0,0" BorderBrush="{StaticResource PanelBorderBrush}" Padding="0,7">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding Timestamp.LocalDateTime, StringFormat=g}" Foreground="{StaticResource MutedTextBrush}" FontSize="11" Margin="10,0,0,0" />
+                    <TextBlock DockPanel.Dock="Left" Text="●" Foreground="#6240DB" Margin="0,0,8,0" />
+                    <StackPanel>
+                        <TextBlock FontWeight="SemiBold" TextWrapping="Wrap"><Run Text="{Binding Category, Mode=OneWay}" /> · <Run Text="{Binding Status, Mode=OneWay}" /></TextBlock>
+                        <TextBlock Text="{Binding Description}" Foreground="{StaticResource MutedTextBrush}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </DataTemplate>
+        <DataTemplate x:Key="TrendPanel">
+            <Border Style="{StaticResource HistoryCard}">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,6">
+                        <ComboBox DockPanel.Dock="Right" Width="104" ItemsSource="{Binding HistoryRanges}" DisplayMemberPath="Label"
+                                  SelectedValuePath="Minutes" SelectedValue="{Binding HistoryRangeMinutes, Mode=TwoWay}" AutomationProperties.Name="Performance time range" Margin="5,0,0,0" />
+                        <TextBlock Text="Performance History" FontSize="17" FontWeight="Bold" VerticalAlignment="Center" TextWrapping="Wrap" />
+                    </DockPanel>
+                    <WrapPanel HorizontalAlignment="Center">
+                        <TextBlock Text="● CPU" Foreground="BlueViolet" Margin="4,0" />
+                        <TextBlock Text="● RAM" Foreground="#A35600" Margin="4,0" />
+                        <TextBlock Text="● Disk" Foreground="#007FA7" Margin="4,0" />
+                        <TextBlock Text="● GPU" Foreground="RoyalBlue" Margin="4,0" />
+                    </WrapPanel>
+                    <controls:PerformanceChart ItemsSource="{Binding HistoryChartSamples}" Metric="Overview" Height="170" ClipToBounds="True" />
+                    <TextBlock Text="{Binding HistorySampleStatus}" Foreground="{StaticResource MutedTextBrush}" FontSize="11" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+    <StackPanel>
+        <DockPanel Margin="0,0,0,12">
+            <WrapPanel DockPanel.Dock="Right" VerticalAlignment="Top">
+                <Button Content="Generate Report" Click="ChooseReport_Click" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,7,0" />
+                <Button Content="Export History (CSV)" Command="{Binding ExportHistoryCommand}" Padding="10,6" />
+            </WrapPanel>
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Left" Text="&#xE7C3;" FontFamily="Segoe MDL2 Assets" FontSize="31" Foreground="#6240DB" VerticalAlignment="Center" Margin="0,0,10,0" />
+                <StackPanel>
+                    <TextBlock Text="History &amp; Reports" FontSize="30" FontWeight="Bold" />
+                    <TextBlock Text="Review recorded activity and performance, and generate reports." Foreground="{StaticResource MutedTextBrush}" TextWrapping="Wrap" />
+                </StackPanel>
+            </DockPanel>
+        </DockPanel>
+        <TextBlock Text="{Binding HistoryStatus}" Foreground="{StaticResource MutedTextBrush}" TextWrapping="Wrap" />
+        <ProgressBar IsIndeterminate="True" Height="4" Margin="0,0,0,6" Visibility="{Binding IsLoadingHistory, Converter={StaticResource BooleanToVisibilityConverter}}" />
+        <TabControl x:Name="HistoryTabs" Background="Transparent" BorderThickness="0" ItemContainerStyle="{StaticResource HistoryTab}" Margin="0,0,0,10">
+            <TabItem Header="Activity History">
+                <Grid Margin="0,4,0,0">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource HistoryCard}" Margin="0,0,8,0">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,7">
+                                <Button DockPanel.Dock="Right" Content="View All" Click="ViewAll_Click" Padding="7,3" Margin="4,0,0,0" />
+                                <TextBlock Text="Recent Activity · Last 7 Days" FontSize="17" FontWeight="Bold" TextWrapping="Wrap" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <TextBlock Text="{Binding ActivityStatus}" Foreground="{StaticResource MutedTextBrush}" FontSize="11" Margin="0,0,0,5" />
+                            <ItemsControl x:Name="ActivityItems" ItemsSource="{Binding RecentActivity}" ItemTemplate="{StaticResource ActivityRow}" />
+                            <Expander Header="Recorded repair output" Margin="0,8,0,0">
+                                <ItemsControl ItemsSource="{Binding RepairHistory}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Expander Header="{Binding Name}" Margin="0,3,0,0">
+                                                <TextBlock Text="{Binding Details}" TextWrapping="Wrap" Margin="8,4" />
+                                            </Expander>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Expander>
+                        </StackPanel>
+                    </Border>
+                    <ContentControl Grid.Column="1" Content="{Binding}" ContentTemplate="{StaticResource TrendPanel}" />
+                </Grid>
+            </TabItem>
+            <TabItem Header="Performance History">
+                <StackPanel Margin="0,4,0,0">
+                    <ContentControl Content="{Binding}" ContentTemplate="{StaticResource TrendPanel}" />
+                    <Button Content="Refresh saved samples" Command="{Binding RefreshHistoryCommand}" HorizontalAlignment="Left" Padding="12,5" Margin="0,7,0,0" />
+                </StackPanel>
+            </TabItem>
+            <TabItem x:Name="ReportsTab" Header="Generated Reports">
+                <Border Style="{StaticResource HistoryCard}" Margin="0,4,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{Binding GeneratedReportsStatus}" Foreground="{StaticResource MutedTextBrush}" Margin="0,0,0,6" />
+                        <ListBox ItemsSource="{Binding GeneratedReports}" MaxHeight="320" BorderThickness="0">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,2">
+                                        <Button DockPanel.Dock="Right" Content="Open" CommandParameter="{Binding Path}" Click="OpenReport_Click" Padding="9,3" />
+                                        <StackPanel Margin="0,0,8,0">
+                                            <TextBlock Text="{Binding Name}" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding Modified, StringFormat=g}" Foreground="{StaticResource MutedTextBrush}" FontSize="11" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+                </Border>
+            </TabItem>
+        </TabControl>
+
+        <Border x:Name="ReportCenter" Style="{StaticResource HistoryCard}" Focusable="True">
+            <StackPanel>
+                <TextBlock Text="Report Center" FontSize="19" FontWeight="Bold" Margin="0,0,0,8" />
+                <UniformGrid Columns="4">
+                    <Button Command="{Binding GenerateHistoryReportCommand}" CommandParameter="System" Background="#F0ECFF"
+                            BorderBrush="{StaticResource PanelBorderBrush}" HorizontalContentAlignment="Left" Padding="9" Margin="0,0,5,0">
+                        <StackPanel>
+                            <TextBlock Text="System Report (PDF)" FontWeight="Bold" TextWrapping="Wrap" />
+                            <TextBlock Text="Hardware and Windows details" Foreground="{StaticResource MutedTextBrush}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding GenerateHistoryReportCommand}" CommandParameter="Diagnostics" Background="#FFF1E4"
+                            BorderBrush="{StaticResource PanelBorderBrush}" HorizontalContentAlignment="Left" Padding="9" Margin="0,0,5,0">
+                        <StackPanel>
+                            <TextBlock Text="Diagnostics Report (PDF)" FontWeight="Bold" TextWrapping="Wrap" />
+                            <TextBlock Text="Recorded findings" Foreground="{StaticResource MutedTextBrush}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding GenerateHistoryReportCommand}" CommandParameter="Performance" Background="#E8F5FF"
+                            BorderBrush="{StaticResource PanelBorderBrush}" HorizontalContentAlignment="Left" Padding="9" Margin="0,0,5,0">
+                        <StackPanel>
+                            <TextBlock Text="Performance Report (PDF)" FontWeight="Bold" TextWrapping="Wrap" />
+                            <TextBlock Text="Samples in the selected range" Foreground="{StaticResource MutedTextBrush}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding GenerateHistoryReportCommand}" CommandParameter="Repair" Background="#E8F8ED"
+                            BorderBrush="{StaticResource PanelBorderBrush}" HorizontalContentAlignment="Left" Padding="9" Margin="0,0,5,0">
+                        <StackPanel>
+                            <TextBlock Text="Repair Report (PDF)" FontWeight="Bold" TextWrapping="Wrap" />
+                            <TextBlock Text="Recorded operation results" Foreground="{StaticResource MutedTextBrush}" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Button>
+                </UniformGrid>
+                <TextBlock Text="{Binding HistoryExportStatus}" Foreground="{StaticResource MutedTextBrush}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                <TextBlock x:Name="OpenStatus" Foreground="{StaticResource CriticalBrush}" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

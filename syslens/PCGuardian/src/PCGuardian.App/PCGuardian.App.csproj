@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\PCGuardian.Core\PCGuardian.Core.csproj" />
+    <ProjectReference Include="..\PCGuardian.Windows\PCGuardian.Windows.csproj" />
+    <ProjectReference Include="..\PCGuardian.Infrastructure\PCGuardian.Infrastructure.csproj" />
+    <ProjectReference Include="..\PCGuardian.RepairEngine\PCGuardian.RepairEngine.csproj" />
+    <ProjectReference Include="..\PCGuardian.ElevatedHelper\PCGuardian.ElevatedHelper.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\PCGuardian.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Logo.png" />
+    <Resource Include="Assets\PCGuardian.ico" />
+    <PackageReference Include="PDFsharp-MigraDoc-WPF" Version="6.2.4" />
+  </ItemGroup>
+
+</Project>

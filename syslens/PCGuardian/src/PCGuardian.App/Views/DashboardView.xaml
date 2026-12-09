@@ -1,0 +1,314 @@
+<UserControl x:Class="PCGuardian.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PCGuardian.App.Controls"
+             Background="Transparent">
+    <UserControl.Resources>
+        <Style x:Key="MetricCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource PanelBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource PanelBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="14" />
+            <Setter Property="Margin" Value="0,0,18,18" />
+        </Style>
+        <Style x:Key="SmallActionStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="{StaticResource ElevatedPanelBrush}" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource PanelBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="14,8" />
+        </Style>
+
+        <Style x:Key="HealthBannerStyle" TargetType="Border" BasedOn="{StaticResource MetricCardStyle}">
+            <Setter Property="Background" Value="#EDF2FF" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding HasCleanScan}" Value="True"><Setter Property="Background" Value="#E6F8EC" /></DataTrigger>
+                <DataTrigger Binding="{Binding HasScanWarnings}" Value="True"><Setter Property="Background" Value="#FFF4DE" /></DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="HealthIconStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+            <Setter Property="Text" Value="&#xE946;" />
+            <Setter Property="Foreground" Value="#4261CB" />
+            <Setter Property="FontSize" Value="34" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding HasCleanScan}" Value="True">
+                    <Setter Property="Text" Value="&#xE73E;" />
+                    <Setter Property="Foreground" Value="#168843" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding HasScanWarnings}" Value="True">
+                    <Setter Property="Text" Value="&#xE7BA;" />
+                    <Setter Property="Foreground" Value="#A66000" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <StackPanel>
+        <DockPanel Margin="5,0,5,10">
+            <WrapPanel DockPanel.Dock="Right" VerticalAlignment="Top">
+                <Button Content="▶   Run Diagnostics" Command="{Binding RunPreferredDiagnosticsCommand}" Style="{StaticResource PrimaryButtonStyle}" />
+                <Border Width="8" />
+                <Button Content="↻   Refresh Data" Command="{Binding RefreshCommand}" Style="{StaticResource SmallActionStyle}" />
+            </WrapPanel>
+            <DockPanel>
+                <TextBlock Style="{StaticResource HealthIconStyle}" Margin="0,0,13,0" />
+                <StackPanel>
+                    <TextBlock Text="System Overview" FontSize="31" FontWeight="Bold" />
+                    <TextBlock Text="{Binding HealthSummary}" FontSize="15" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding OperatingSystem}" Margin="0,6,0,0" Foreground="{StaticResource MutedTextBrush}" />
+                </StackPanel>
+            </DockPanel>
+        </DockPanel>
+        <ProgressBar IsIndeterminate="True" Height="3" Margin="5,0,5,4" Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}}" />
+        <Border Style="{StaticResource HealthBannerStyle}" Margin="5">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2.4*" />
+                    <ColumnDefinition Width="3*" />
+                </Grid.ColumnDefinitions>
+                <DockPanel Margin="0,0,8,0">
+                    <TextBlock Style="{StaticResource HealthIconStyle}" FontSize="24" Margin="0,0,10,0" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding HealthStatus, StringFormat='System Health · {0}'}" FontSize="18" FontWeight="Bold" />
+                        <TextBlock Text="{Binding HealthScoreText}" Foreground="{StaticResource MutedTextBrush}" />
+                    </StackPanel>
+                </DockPanel>
+                <UniformGrid Grid.Column="1" Columns="4">
+                    <Border BorderBrush="#CBD6E5" BorderThickness="1,0,0,0" Padding="9,1">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE711;" FontFamily="Segoe MDL2 Assets" Foreground="#B52736" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0" /><TextBlock Text="Critical" FontWeight="SemiBold" VerticalAlignment="Center" /></StackPanel>
+                            <TextBlock Text="{Binding CriticalFindingsCount}" FontWeight="Bold" Margin="0,3,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <Border BorderBrush="#CBD6E5" BorderThickness="1,0,0,0" Padding="9,1">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE7BA;" FontFamily="Segoe MDL2 Assets" Foreground="#9C5D00" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0" /><TextBlock Text="Warnings" FontWeight="SemiBold" VerticalAlignment="Center" /></StackPanel>
+                            <TextBlock Text="{Binding WarningFindingsCount}" FontWeight="Bold" Margin="0,3,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <Border BorderBrush="#CBD6E5" BorderThickness="1,0,0,0" Padding="9,1">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE946;" FontFamily="Segoe MDL2 Assets" Foreground="#235BBD" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0" /><TextBlock Text="Info" FontWeight="SemiBold" VerticalAlignment="Center" /></StackPanel>
+                            <TextBlock Text="{Binding InformationalFindingsCount}" FontWeight="Bold" Margin="0,3,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <Border BorderBrush="#CBD6E5" BorderThickness="1,0,0,0" Padding="9,1">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE823;" FontFamily="Segoe MDL2 Assets" Foreground="#217654" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0" /><TextBlock Text="Last scan" FontWeight="SemiBold" VerticalAlignment="Center" /></StackPanel>
+                            <TextBlock Text="{Binding LastDiagnosticScan}" FontWeight="Bold" Margin="0,3,0,0" />
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+            </Grid>
+        </Border>
+        <UniformGrid x:Name="MetricCards" Columns="5" SizeChanged="MetricCards_SizeChanged">
+            <Border Style="{StaticResource MetricCardStyle}" Background="#F0EAFF" BorderBrush="#653DE3" Margin="5" Padding="10">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE950;" FontFamily="Segoe MDL2 Assets" Foreground="#653DE3" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0" /><TextBlock Text="CPU Usage" FontWeight="SemiBold" VerticalAlignment="Center" /></StackPanel>
+                    <Grid Margin="0,7,0,0" MinHeight="70">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.2*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <Viewbox Height="70" StretchDirection="DownOnly">
+                            <Grid Width="100" Height="100">
+                                <controls:ArcGauge Value="{Binding CpuUsageValue, Mode=OneWay}" Accent="#653DE3" />
+                                <TextBlock Text="{Binding CpuUsageText}" MaxWidth="79" FontSize="16" FontWeight="Bold"
+                                           TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
+                        </Viewbox>
+                        <TextBlock Grid.Column="1" Text="Processor load" FontSize="11" VerticalAlignment="Center"
+                                   Foreground="{StaticResource MutedTextBrush}" Margin="5,0,0,0" />
+                    </Grid>
+                    <controls:PerformanceChart ItemsSource="{Binding PerformanceHistory}" Metric="CPU" LineBrush="#653DE3" Height="28" Margin="0,3,0,0" ClipToBounds="True" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource MetricCardStyle}" Background="#FFF2E4" BorderBrush="#DC7015" Margin="5" Padding="10">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE964;" FontFamily="Segoe MDL2 Assets" Foreground="#DC7015" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0" /><TextBlock Text="RAM Usage" FontWeight="SemiBold" VerticalAlignment="Center" /></StackPanel>
+                    <Grid Margin="0,7,0,0" MinHeight="70">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.2*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <Viewbox Height="70" StretchDirection="DownOnly">
+                            <Grid Width="100" Height="100">
+                                <controls:ArcGauge Value="{Binding MemoryUsageValue, Mode=OneWay}" Accent="#DC7015" />
+                                <TextBlock Text="{Binding MemoryUsageText}" MaxWidth="79" FontSize="16" FontWeight="Bold"
+                                           TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
+                        </Viewbox>
+                        <TextBlock Grid.Column="1" Text="{Binding MemoryUsageDetail}" FontSize="11" VerticalAlignment="Center"
+                                   Foreground="{StaticResource MutedTextBrush}" Margin="5,0,0,0" />
+                    </Grid>
+                    <controls:PerformanceChart ItemsSource="{Binding PerformanceHistory}" Metric="Memory" LineBrush="#DC7015" Height="28" Margin="0,3,0,0" ClipToBounds="True" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource MetricCardStyle}" Background="#E4F7FD" BorderBrush="#007FA7" Margin="5" Padding="10">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal"><TextBlock Text="&#xEDA2;" FontFamily="Segoe MDL2 Assets" Foreground="#007FA7" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0" /><TextBlock Text="Disk Activity" FontWeight="SemiBold" VerticalAlignment="Center" /></StackPanel>
+                    <Grid Margin="0,7,0,0" MinHeight="70">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.2*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <Viewbox Height="70" StretchDirection="DownOnly">
+                            <Grid Width="100" Height="100">
+                                <controls:ArcGauge Value="{Binding DiskUsageValue, Mode=OneWay}" Accent="#007FA7" />
+                                <TextBlock Text="{Binding DiskUsageText}" MaxWidth="79" FontSize="16" FontWeight="Bold"
+                                           TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
+                        </Viewbox>
+                        <TextBlock Grid.Column="1" Text="Active time" FontSize="11" VerticalAlignment="Center"
+                                   Foreground="{StaticResource MutedTextBrush}" Margin="5,0,0,0" />
+                    </Grid>
+                    <controls:PerformanceChart ItemsSource="{Binding PerformanceHistory}" Metric="Disk" LineBrush="#007FA7" Height="28" Margin="0,3,0,0" ClipToBounds="True" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource MetricCardStyle}" Background="#EAF1FF" BorderBrush="#2D63DD" Margin="5" Padding="10">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE7F8;" FontFamily="Segoe MDL2 Assets" Foreground="#2D63DD" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0" /><TextBlock Text="GPU Usage" FontWeight="SemiBold" VerticalAlignment="Center" /></StackPanel>
+                    <Grid Margin="0,7,0,0" MinHeight="70">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.2*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <Viewbox Height="70" StretchDirection="DownOnly">
+                            <Grid Width="100" Height="100">
+                                <controls:ArcGauge Value="{Binding GpuUsageValue, Mode=OneWay}" Accent="#2D63DD" />
+                                <TextBlock Text="{Binding GpuUsageText}" MaxWidth="79" FontSize="16" FontWeight="Bold"
+                                           TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
+                        </Viewbox>
+                        <TextBlock Grid.Column="1" Text="{Binding GraphicsMemoryDetail}" FontSize="11" VerticalAlignment="Center"
+                                   Foreground="{StaticResource MutedTextBrush}" Margin="5,0,0,0" />
+                    </Grid>
+                    <controls:PerformanceChart ItemsSource="{Binding PerformanceHistory}" Metric="GPU" LineBrush="#2D63DD" Height="28" Margin="0,3,0,0" ClipToBounds="True" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource MetricCardStyle}" Background="#E8F9EE" BorderBrush="#168843" Margin="5" Padding="10">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE850;" FontFamily="Segoe MDL2 Assets" Foreground="#168843" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0" /><TextBlock Text="Battery" FontWeight="SemiBold" VerticalAlignment="Center" /></StackPanel>
+                    <Grid Margin="0,7,0,0" MinHeight="70">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="&#xE850;" Foreground="#168843" FontFamily="Segoe MDL2 Assets" FontSize="35" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding BatteryText}" FontSize="18" FontWeight="Bold" />
+                            <TextBlock Text="Charge level" Foreground="{StaticResource MutedTextBrush}" />
+                        </StackPanel>
+                    </Grid>
+                    <controls:PerformanceChart ItemsSource="{Binding PerformanceHistory}" Metric="Battery" LineBrush="#168843" Height="28" Margin="0,3,0,0" ClipToBounds="True" />
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="7*" /><ColumnDefinition Width="5*" /></Grid.ColumnDefinitions>
+            <Border Style="{StaticResource MetricCardStyle}" Margin="5"><StackPanel>
+                    <DockPanel Margin="0,0,0,8">
+                        <Button DockPanel.Dock="Right" Content="View details →" Command="{Binding NavigateCommand}" CommandParameter="Hardware" Style="{StaticResource SmallActionStyle}" />
+                        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE7F4;" FontFamily="Segoe MDL2 Assets" Foreground="#4C51C7" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0" /><TextBlock Text="Hardware Overview" FontWeight="SemiBold" VerticalAlignment="Center" /></StackPanel>
+                    </DockPanel>
+                    <UniformGrid Columns="4">
+                        <Border Background="#F1ECFF" Padding="8" Margin="2" CornerRadius="8">
+                            <StackPanel>
+                                <TextBlock Text="&#xE950;" FontFamily="Segoe MDL2 Assets" Foreground="#4C51C7" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <TextBlock Text="Processor" FontWeight="SemiBold" Margin="0,4,0,3" />
+                                <TextBlock Text="{Binding CpuName}" FontSize="11" />
+                                <TextBlock Text="{Binding CpuDetails}" FontSize="11" Foreground="{StaticResource MutedTextBrush}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Background="#FFF3E8" Padding="8" Margin="2" CornerRadius="8">
+                            <StackPanel>
+                                <TextBlock Text="&#xE964;" FontFamily="Segoe MDL2 Assets" Foreground="#4C51C7" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <TextBlock Text="Memory" FontWeight="SemiBold" Margin="0,4,0,3" />
+                                <TextBlock Text="{Binding MemoryDetails}" FontSize="11" />
+                                
+                            </StackPanel>
+                        </Border>
+                        <Border Background="#EDF4FF" Padding="8" Margin="2" CornerRadius="8">
+                            <StackPanel>
+                                <TextBlock Text="&#xE7F8;" FontFamily="Segoe MDL2 Assets" Foreground="#4C51C7" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <TextBlock Text="Graphics" FontWeight="SemiBold" Margin="0,4,0,3" />
+                                <TextBlock Text="{Binding GpuDetails}" FontSize="11" />
+                                
+                            </StackPanel>
+                        </Border>
+                        <Border Background="#E9F8F1" Padding="8" Margin="2" CornerRadius="8">
+                            <StackPanel>
+                                <TextBlock Text="&#xEDA2;" FontFamily="Segoe MDL2 Assets" Foreground="#4C51C7" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <TextBlock Text="Storage" FontWeight="SemiBold" Margin="0,4,0,3" />
+                                <TextBlock Text="{Binding StorageDetails}" FontSize="11" />
+                                
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+                </StackPanel></Border>
+            <Border Grid.Column="1" Style="{StaticResource MetricCardStyle}" Margin="5">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,7">
+                        <Button DockPanel.Dock="Right" Content="View findings →" Command="{Binding NavigateCommand}" CommandParameter="Diagnostics" Style="{StaticResource SmallActionStyle}" />
+                        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xEA8F;" FontFamily="Segoe MDL2 Assets" Foreground="#4C51C7" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0" /><TextBlock Text="Recent Activity" FontWeight="SemiBold" VerticalAlignment="Center" /></StackPanel>
+                    </DockPanel>
+                    <Border BorderThickness="0,1,0,0" BorderBrush="{StaticResource PanelBorderBrush}" Padding="0,5">
+                        <DockPanel>
+                            <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" Foreground="#5263D6" FontSize="14" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <StackPanel>
+                                <TextBlock Text="Diagnostics" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding DiagnosticStateText}" Foreground="{StaticResource MutedTextBrush}" FontSize="11" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border BorderThickness="0,1,0,0" BorderBrush="{StaticResource PanelBorderBrush}" Padding="0,5">
+                        <DockPanel>
+                            <TextBlock Text="&#xE72C;" FontFamily="Segoe MDL2 Assets" Foreground="#5263D6" FontSize="14" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <StackPanel>
+                                <TextBlock Text="System data" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding LastUpdated}" Foreground="{StaticResource MutedTextBrush}" FontSize="11" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border BorderThickness="0,1,0,0" BorderBrush="{StaticResource PanelBorderBrush}" Padding="0,5">
+                        <DockPanel>
+                            <TextBlock Text="&#xE90F;" FontFamily="Segoe MDL2 Assets" Foreground="#5263D6" FontSize="14" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <StackPanel>
+                                <TextBlock Text="Repairs" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding RepairStatus}" Foreground="{StaticResource MutedTextBrush}" FontSize="11" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="2*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+            <Border Style="{StaticResource MetricCardStyle}" Margin="5"><StackPanel>
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Right" Text="Recent samples · up to 1 min" Foreground="{StaticResource MutedTextBrush}" VerticalAlignment="Center" />
+                        <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE9D9;" FontFamily="Segoe MDL2 Assets" Foreground="#4C51C7" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0" /><TextBlock Text="Performance History" FontWeight="SemiBold" VerticalAlignment="Center" /></StackPanel>
+                    </DockPanel>
+                    <WrapPanel HorizontalAlignment="Center" Margin="0,8,0,0">
+                        <TextBlock Text="● CPU" Foreground="BlueViolet" Margin="6,0" />
+                        <TextBlock Text="● RAM" Foreground="DarkOrange" Margin="6,0" />
+                        <TextBlock Text="● Disk" Foreground="#007FA7" Margin="6,0" />
+                        <TextBlock Text="● GPU" Foreground="RoyalBlue" Margin="6,0" />
+                    </WrapPanel>
+                    <controls:PerformanceChart ItemsSource="{Binding PerformanceHistory}" Metric="Overview" Height="138" />
+                </StackPanel></Border>
+            <Border Grid.Column="1" Style="{StaticResource MetricCardStyle}" Background="#E8F2FF" Margin="5">
+                <DockPanel>
+                    <TextBlock Text="&#xEA18;" FontFamily="Segoe MDL2 Assets" Foreground="#3E70D9" FontSize="34" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Check your PC health" FontSize="16" FontWeight="Bold" />
+                        <TextBlock Text="Scan Windows event logs, devices and storage for issues." Margin="0,4,0,9" />
+                        <WrapPanel><Button Content="Run Diagnostics →" Command="{Binding RunPreferredDiagnosticsCommand}" Style="{StaticResource PrimaryButtonStyle}" /></WrapPanel>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </StackPanel>
+</UserControl>

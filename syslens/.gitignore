@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# SQLite
+*.db
+*.sqlite3
+
+# Node / Frontend
+node_modules/
+web/dist/
+.vite/
+
+# IDE & OS
+.DS_Store
+.vscode/
+.idea/
+.pytest_cache/

@@ -1,0 +1,187 @@
+<UserControl x:Class="PCGuardian.App.Views.DriversView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:PCGuardian.App.Controls">
+    <UserControl.Resources>
+        <Style x:Key="DriverCard" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource PanelBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource PanelBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="14" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+        </Style>
+        <Style x:Key="DriverAction" TargetType="Button">
+            <Setter Property="MinHeight" Value="34" />
+            <Setter Property="Padding" Value="10,5" />
+            <Setter Property="BorderBrush" Value="#BBC9F2" />
+            <Setter Property="Foreground" Value="#25366D" />
+            <Setter Property="Background" Value="#EDF2FF" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+        <Style x:Key="Headline" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Margin" Value="0,0,0,7" />
+        </Style>
+    </UserControl.Resources>
+    <StackPanel>
+        <DockPanel Margin="0,0,0,14">
+            <WrapPanel DockPanel.Dock="Right" VerticalAlignment="Top">
+                <Button Content="Scan for Driver Updates" Command="{Binding ScanDriverUpdatesCommand}" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,8,0" />
+                <Button Content="↻  Refresh" Command="{Binding RefreshDriversCommand}" Style="{StaticResource DriverAction}" ToolTip="Refresh installed driver inventory" />
+            </WrapPanel>
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Left" Text="&#xE713;" FontFamily="Segoe MDL2 Assets" Foreground="#5D4BDC" FontSize="36"
+                           VerticalAlignment="Center" Margin="0,0,12,0" />
+                <StackPanel>
+                    <TextBlock Text="Driver Manager" FontSize="30" FontWeight="Bold" />
+                    <TextBlock Text="Manage, update and troubleshoot your device drivers." Foreground="{StaticResource MutedTextBrush}" />
+                </StackPanel>
+            </DockPanel>
+        </DockPanel>
+
+        <Border Style="{StaticResource DriverCard}" Background="#E9F8EF" BorderBrush="#BCE6CB">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="91" /><ColumnDefinition Width="*" /><ColumnDefinition Width="2*" MaxWidth="340" /></Grid.ColumnDefinitions>
+                <Grid Width="74" Height="74" HorizontalAlignment="Left" VerticalAlignment="Center">
+                    <controls:ArcGauge Accent="#16974C" Value="{Binding DriverHealthPercent, Mode=OneWay}" />
+                    <TextBlock Text="{Binding DriverHealthText}" FontSize="17" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Grid>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                    <TextBlock Text="Driver Health" Style="{StaticResource Headline}" Margin="0,0,0,3" />
+                    <TextBlock Text="{Binding DriverHealthSummary}" TextWrapping="Wrap" />
+                    <ProgressBar Height="7" Value="{Binding DriverHealthPercent, Mode=OneWay}" Foreground="#16974C" Margin="0,8,0,0" />
+                </StackPanel>
+                <UniformGrid Grid.Column="2" Columns="3" VerticalAlignment="Center">
+                    <Border BorderBrush="#BBDCD0" BorderThickness="1,0,0,0" Padding="7,0">
+                        <StackPanel><TextBlock Text="{Binding DriverInventory.Count}" FontSize="22" FontWeight="Bold" /><TextBlock Text="Installed" /></StackPanel>
+                    </Border>
+                    <Border BorderBrush="#BBDCD0" BorderThickness="1,0,0,0" Padding="7,0">
+                        <StackPanel><TextBlock Text="{Binding DriverUpdateCount}" FontSize="22" FontWeight="Bold" Foreground="#A15C00" /><TextBlock Text="Updates" /></StackPanel>
+                    </Border>
+                    <Border BorderBrush="#BBDCD0" BorderThickness="1,0,0,0" Padding="7,0">
+                        <StackPanel><TextBlock Text="{Binding DriverProblemCount}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource CriticalBrush}" /><TextBlock Text="Device issues" TextWrapping="Wrap" /></StackPanel>
+                    </Border>
+                </UniformGrid>
+            </Grid>
+        </Border>
+
+        <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="5*" /><ColumnDefinition Width="2*" MinWidth="178" /></Grid.ColumnDefinitions>
+            <StackPanel Margin="0,0,12,0">
+                <Border Style="{StaticResource DriverCard}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding DriverUpdateCount, StringFormat='Updates Available · {0}'}" Style="{StaticResource Headline}" />
+                        <TextBlock Text="{Binding DriverUpdateStatus}" TextWrapping="Wrap" Foreground="{StaticResource MutedTextBrush}" Margin="0,0,0,8" />
+                        <ProgressBar IsIndeterminate="True" Height="4" Margin="0,0,0,8" Visibility="{Binding IsScanningDriverUpdates, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                        <ScrollViewer MaxHeight="260" VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding DriverUpdates}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="#F4F6FE" Padding="9" CornerRadius="7" Margin="0,0,0,5">
+                                            <DockPanel>
+                                                <StackPanel DockPanel.Dock="Right" Margin="9,0,0,0">
+                                                    <TextBlock Text="{Binding State}" Foreground="#4E37B1" FontWeight="SemiBold" />
+                                                    <TextBlock Text="{Binding Size}" Foreground="{StaticResource MutedTextBrush}" FontSize="11" />
+                                                </StackPanel>
+                                                <TextBlock Text="{Binding Title}" TextWrapping="Wrap" VerticalAlignment="Center" FontWeight="SemiBold" />
+                                            </DockPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource DriverCard}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding DriverInventory.Count, StringFormat='Installed Drivers ({0})'}" Style="{StaticResource Headline}" />
+                        <TextBlock Text="{Binding DriverStatus}" TextWrapping="Wrap" Foreground="{StaticResource MutedTextBrush}" Margin="0,0,0,6" />
+                        <DockPanel Margin="0,0,0,8">
+                            <ComboBox DockPanel.Dock="Right" Width="128" ItemsSource="{Binding DriverCategories}" SelectedItem="{Binding DriverCategoryFilter}" />
+                            <TextBox Text="{Binding DriverSearchText, UpdateSourceTrigger=PropertyChanged}" Padding="7" Margin="0,0,7,0"
+                                     AutomationProperties.Name="Search installed drivers" ToolTip="Search device, manufacturer, version, INF or hardware ID" />
+                        </DockPanel>
+                        <DataGrid ItemsSource="{Binding FilteredDriverInventory}" SelectedItem="{Binding SelectedDriver}" AutoGenerateColumns="False"
+                                  IsReadOnly="True" CanUserAddRows="False" SelectionMode="Single" HeadersVisibility="Column"
+                                  GridLinesVisibility="Horizontal" MaxHeight="350" RowHeight="33" AlternatingRowBackground="#F6F8FF">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Driver" Binding="{Binding DeviceName}" Width="2*" />
+                                <DataGridTextColumn Header="Version" Binding="{Binding Version}" Width="*" />
+                                <DataGridTemplateColumn Header="Device status" Width="128">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border CornerRadius="8" Padding="6,2" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="Background" Value="#E4F6EA" />
+                                                        <Style.Triggers><DataTrigger Binding="{Binding HasProblem}" Value="True"><Setter Property="Background" Value="#FDE8EB" /></DataTrigger></Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <TextBlock>
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Text" Value="No problem reported" />
+                                                            <Setter Property="Foreground" Value="#136937" />
+                                                            <Setter Property="FontSize" Value="10" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding HasProblem}" Value="True">
+                                                                    <Setter Property="Text" Value="Problem reported" />
+                                                                    <Setter Property="Foreground" Value="{StaticResource CriticalBrush}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <Border Style="{StaticResource DriverCard}">
+                    <StackPanel>
+                        <TextBlock Text="Driver Actions" Style="{StaticResource Headline}" />
+                        <Button Content="Download drivers" Command="{Binding RunRepairCommand}" CommandParameter="{Binding DriverDownloadOperation}" Margin="0,0,0,6">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource PrimaryButtonStyle}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsRepairing}" Value="True"><Setter Property="IsEnabled" Value="False" /></DataTrigger>
+                                        <DataTrigger Binding="{Binding IsScanningDriverUpdates}" Value="True"><Setter Property="IsEnabled" Value="False" /></DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        <Button Content="Open Windows Update" Click="OpenWindowsUpdate_Click" Style="{StaticResource DriverAction}" />
+                        <Button Content="Open Device Manager" Click="OpenDeviceManager_Click" Style="{StaticResource DriverAction}" />
+                        <TextBlock Text="Install or manage driver changes in Windows." TextWrapping="Wrap" Foreground="{StaticResource MutedTextBrush}" />
+                        <TextBlock Text="{Binding RepairStatus}" TextWrapping="Wrap" FontSize="11" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource DriverCard}">
+                    <StackPanel>
+                        <TextBlock Text="Driver Information" Style="{StaticResource Headline}" />
+                        <TextBlock Text="{Binding LastDriverUpdateScan, StringFormat='Last update scan · {0}'}" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding DriversWithoutProblems, StringFormat='{}{0} without device problems'}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                        <Separator Margin="0,7" />
+                        <TextBlock Text="Select an installed driver for details." TextWrapping="Wrap" Foreground="{StaticResource MutedTextBrush}"
+                                   Visibility="{Binding SelectedDriver, Converter={StaticResource NullToVisibilityConverter}}" />
+                        <StackPanel Visibility="{Binding SelectedDriver, Converter={StaticResource ObjectToVisibilityConverter}}">
+                            <TextBlock Text="{Binding SelectedDriver.DeviceName}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding SelectedDriver.Manufacturer}" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding SelectedDriver.DriverDate, StringFormat='Driver date · {0:yyyy-MM-dd}'}" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding SelectedDriver.InfName}" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding SelectedDriver.DeviceId}" TextWrapping="Wrap" FontSize="11" Foreground="{StaticResource MutedTextBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+</UserControl>
