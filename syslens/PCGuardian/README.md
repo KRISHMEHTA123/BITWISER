@@ -8,6 +8,10 @@ Phase 1 foundation is functional. The dashboard reads genuine Windows data throu
 
 ## Build and test
 
+## Run on another Windows PC
+
+Download `PCGuardian-Windows-x64/PCGuardian-win-x64-logo.zip` from this repository, extract it, and run `PCGuardian.App.exe`. This package is self-contained for Windows x64 and does not require the .NET SDK or runtime.
+
 From this directory:
 
 ```powershell
