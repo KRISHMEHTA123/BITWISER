@@ -35,7 +35,7 @@
                     <DockPanel Margin="0,0,0,4">
                         <Button DockPanel.Dock="Right" Content="≡" Click="ToggleSidebar_Click" Width="32" Height="32" Padding="0" Background="Transparent" BorderThickness="0" Foreground="{StaticResource MutedTextBrush}" FontSize="18" ToolTip="Collapse navigation" />
                         <StackPanel Orientation="Horizontal">
-                        <Image Source="Assets/PCGuardian.ico" Width="48" Height="48" Margin="0,0,10,0" RenderOptions.BitmapScalingMode="HighQuality" />
+                        <Image Source="Assets/Logo.png" Width="48" Height="48" Margin="0,0,10,0" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
                         <StackPanel VerticalAlignment="Center"><TextBlock Text="Bitwiser" FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextBrush}" /><TextBlock Text="Windows diagnostics" Foreground="{StaticResource MutedTextBrush}" FontSize="11" /></StackPanel>
                         </StackPanel>
                     </DockPanel>
