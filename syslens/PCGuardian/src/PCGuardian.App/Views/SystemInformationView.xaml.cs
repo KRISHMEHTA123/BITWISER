@@ -31,7 +31,7 @@ public partial class SystemInformationView : UserControl
         if (DataContext is not MainViewModel { HasSystemSnapshot: true } viewModel) return;
         var dialog = new SaveFileDialog
         {
-            FileName = "PC Guardian System Information",
+            FileName = "Bitwiser System Information",
             DefaultExt = ".txt",
             Filter = "Text files (*.txt)|*.txt"
         };

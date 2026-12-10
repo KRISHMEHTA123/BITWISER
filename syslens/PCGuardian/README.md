@@ -1,4 +1,4 @@
-# PC Guardian
+# Bitwiser
 
 Native Windows 11 x64 desktop diagnostics application built with C#/.NET 10 WPF.
 
@@ -7,10 +7,6 @@ Native Windows 11 x64 desktop diagnostics application built with C#/.NET 10 WPF.
 Phase 1 foundation is functional. The dashboard reads genuine Windows data through WMI, registry and `DriveInfo`, stores snapshots locally in SQLite, and writes rolling Serilog logs.
 
 ## Build and test
-
-## Run on another Windows PC
-
-Download `PCGuardian-Windows-x64/PCGuardian-win-x64-logo.zip` from this repository, extract it, and run `PCGuardian.App.exe`. This package is self-contained for Windows x64 and does not require the .NET SDK or runtime.
 
 From this directory:
 

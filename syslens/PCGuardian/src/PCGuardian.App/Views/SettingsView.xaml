@@ -55,7 +55,7 @@
                 <TextBlock DockPanel.Dock="Left" Text="&#xE713;" FontFamily="Segoe MDL2 Assets" Foreground="#6240DB" FontSize="32" VerticalAlignment="Center" Margin="0,0,8,0" />
                 <StackPanel>
                     <TextBlock Text="Settings" FontSize="30" FontWeight="Bold" />
-                    <TextBlock Text="Manage PC Guardian preferences." Foreground="{StaticResource MutedTextBrush}" />
+                    <TextBlock Text="Manage Bitwiser preferences." Foreground="{StaticResource MutedTextBrush}" />
                 </StackPanel>
             </DockPanel>
         </DockPanel>
@@ -132,7 +132,7 @@
                 <Border Style="{StaticResource SettingsCard}">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,9"><TextBlock Text="&#xEA18;" FontFamily="Segoe MDL2 Assets" Foreground="#6240DB" FontSize="20" VerticalAlignment="Center" Margin="0,0,8,0" /><TextBlock Text="Data &amp; Privacy" FontSize="17" FontWeight="Bold" VerticalAlignment="Center" /></StackPanel>
-                        <TextBlock Text="PC Guardian stores its data locally. Cloud telemetry is off." TextWrapping="Wrap" Foreground="{StaticResource MutedTextBrush}" Margin="0,0,0,7" />
+                        <TextBlock Text="Bitwiser stores its data locally. Cloud telemetry is off." TextWrapping="Wrap" Foreground="{StaticResource MutedTextBrush}" Margin="0,0,0,7" />
                         <TextBlock Text="Report storage folder" FontWeight="SemiBold" Margin="0,0,0,4" />
                         <TextBox Text="{Binding PreferredReportFolder, Mode=OneWay}" IsReadOnly="True" AutomationProperties.Name="Report storage folder" Padding="5" />
                         <Button Content="Browse…" Click="BrowseReportFolder_Click" Style="{StaticResource SettingsAction}" HorizontalAlignment="Left" Margin="0,6,0,0" />
@@ -151,7 +151,7 @@
                 <Border Style="{StaticResource SettingsCard}">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,9"><TextBlock Text="&#xE946;" FontFamily="Segoe MDL2 Assets" Foreground="#6240DB" FontSize="20" VerticalAlignment="Center" Margin="0,0,8,0" /><TextBlock Text="About" FontSize="17" FontWeight="Bold" VerticalAlignment="Center" /></StackPanel>
-                        <TextBlock Text="PC Guardian" FontWeight="Bold" />
+                        <TextBlock Text="Bitwiser" FontWeight="Bold" />
                         <TextBlock Text="{Binding ApplicationVersion, StringFormat='Version {0}'}" Foreground="{StaticResource MutedTextBrush}" Margin="0,4,0,0" />
                         <TextBlock Text="{Binding DataDirectory}" TextWrapping="Wrap" Foreground="{StaticResource MutedTextBrush}" FontSize="11" Margin="0,6,0,0" />
                         <Button Content="Open Local Data Folder" Click="OpenDataFolder_Click" Style="{StaticResource SettingsAction}" Margin="0,7,0,0" />

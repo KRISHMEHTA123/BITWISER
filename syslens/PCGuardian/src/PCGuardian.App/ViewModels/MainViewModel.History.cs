@@ -179,7 +179,7 @@ public sealed partial class MainViewModel
     private static void WriteHistoryPdf(string path, string kind, IReadOnlyCollection<string> content)
     {
         var document = new Document();
-        document.Info.Title = $"PC Guardian · {kind} Report";
+        document.Info.Title = $"Bitwiser · {kind} Report";
         document.Styles[StyleNames.Normal]!.Font.Name = "Segoe UI";
         var section = document.AddSection();
         section.AddParagraph(document.Info.Title, StyleNames.Heading1);

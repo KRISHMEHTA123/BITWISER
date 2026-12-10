@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:views="clr-namespace:PCGuardian.App.Views"
         xmlns:controls="clr-namespace:PCGuardian.App.Controls"
-        Title="PC Guardian" Icon="Assets/PCGuardian.ico" Height="900" Width="1440" MinHeight="700" MinWidth="1100"
+        Title="Bitwiser" Icon="Assets/PCGuardian.ico" Height="900" Width="1440" MinHeight="700" MinWidth="1100"
         Background="{StaticResource WindowBrush}" Foreground="{StaticResource TextBrush}">
     <Window.Resources>
         <Style TargetType="TextBlock"><Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
@@ -36,7 +36,7 @@
                         <Button DockPanel.Dock="Right" Content="≡" Click="ToggleSidebar_Click" Width="32" Height="32" Padding="0" Background="Transparent" BorderThickness="0" Foreground="{StaticResource MutedTextBrush}" FontSize="18" ToolTip="Collapse navigation" />
                         <StackPanel Orientation="Horizontal">
                         <Image Source="Assets/PCGuardian.ico" Width="48" Height="48" Margin="0,0,10,0" RenderOptions.BitmapScalingMode="HighQuality" />
-                        <StackPanel VerticalAlignment="Center"><TextBlock Text="PC Guardian" FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextBrush}" /><TextBlock Text="Windows diagnostics" Foreground="{StaticResource MutedTextBrush}" FontSize="11" /></StackPanel>
+                        <StackPanel VerticalAlignment="Center"><TextBlock Text="Bitwiser" FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextBrush}" /><TextBlock Text="Windows diagnostics" Foreground="{StaticResource MutedTextBrush}" FontSize="11" /></StackPanel>
                         </StackPanel>
                     </DockPanel>
                 </StackPanel>

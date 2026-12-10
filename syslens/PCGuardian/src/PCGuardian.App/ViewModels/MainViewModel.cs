@@ -142,7 +142,7 @@ public sealed partial class MainViewModel : ObservableObject
     public sealed record SystemInfoRow(string Label, string Value);
 
     public string CreateSystemInfoSummary() => string.Join(Environment.NewLine,
-        new[] { "PC Guardian · System Information", LastUpdated, $"Device: {DeviceName}", $"Last boot: {LastBoot}", "" }
+        new[] { "Bitwiser · System Information", LastUpdated, $"Device: {DeviceName}", $"Last boot: {LastBoot}", "" }
             .Concat(SystemInfoRows.Concat(HardwareInfoRows).Select(row => $"{row.Label}: {row.Value}"))
             .Append($"Battery: {BatteryText}")
             .Append($"Diagnostic status: {HealthStatus}"));
@@ -379,7 +379,7 @@ public sealed partial class MainViewModel : ObservableObject
             var reportDirectory = ReportsDirectory;
             Directory.CreateDirectory(reportDirectory);
             var reportPath = Path.Combine(reportDirectory, $"pcguardian-report-{DateTime.Now:yyyyMMdd-HHmmss-fff}.txt");
-            var lines = new List<string> { "PC Guardian report", $"Generated: {DateTimeOffset.Now}", "", CreateSystemInfoSummary(), "", "Diagnostics:" };
+        var lines = new List<string> { "Bitwiser report", $"Generated: {DateTimeOffset.Now}", "", CreateSystemInfoSummary(), "", "Diagnostics:" };
             lines.AddRange(DiagnosticFindings.Select(item => $"- [{item.Severity}] {item.Description} | {item.Evidence}"));
             lines.Add("\nRecent performance samples:");
             lines.AddRange(PerformanceHistory.Take(60).Select(item => $"- {item.Timestamp.LocalDateTime:G}: CPU {item.CpuUsagePercent:0.0}%, RAM {item.MemoryUsagePercent:0.0}%, Disk {item.DiskActivePercent:0.0}%"));
